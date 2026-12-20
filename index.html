@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mini Google 1998 - AI Lab</title>
+  <style>
+    /* Classic 1998 retro Google look */
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #ffffff;
+      color: #222222;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    /* 1998 Colorful Serif Logo */
+    .logo {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 52px;
+      font-weight: bold;
+      letter-spacing: -1px;
+      margin-bottom: 5px;
+      cursor: pointer;
+    }
+    .c-blue   { color: #245dc1; }
+    .c-red    { color: #d93a2c; }
+    .c-yellow { color: #f1b500; }
+    .c-green  { color: #009624; }
+    .logo-year {
+      font-size: 24px;
+      color: #d93a2c;
+      font-style: italic;
+      vertical-align: super;
+      font-family: Arial, sans-serif;
+      margin-left: 4px;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: #666;
+      margin-bottom: 20px;
+    }
+
+    /* Search form styling */
+    .search-box-container {
+      background: #eeeeee;
+      border: 1px solid #cccccc;
+      padding: 15px;
+      display: inline-block;
+      border-radius: 4px;
+      margin-bottom: 20px;
+    }
+
+    input[type="text"] {
+      width: 320px;
+      padding: 7px 10px;
+      font-size: 16px;
+      border: 2px inset #aaa;
+    }
+
+    button {
+      padding: 7px 15px;
+      font-size: 14px;
+      background: #e0e0e0;
+      border: 2px outset #ccc;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button:active {
+      border-style: inset;
+    }
+
+    .sample-searches {
+      margin-top: 8px;
+      font-size: 12px;
+      color: #555;
+    }
+    .sample-chip {
+      color: #0000cc;
+      text-decoration: underline;
+      cursor: pointer;
+      margin: 0 4px;
+    }
+
+    /* Side-by-side two columns */
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      text-align: left;
+      margin-top: 25px;
+    }
+
+    .column {
+      background: #fafafa;
+      border: 1px solid #dddddd;
+      border-radius: 6px;
+      padding: 15px;
+    }
+
+    .column-header {
+      border-bottom: 2px solid #ccc;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+    .col-title {
+      font-size: 18px;
+      font-weight: bold;
+      margin: 0 0 4px 0;
+    }
+    .col-desc {
+      font-size: 12px;
+      color: #666;
+      margin: 0;
+    }
+
+    /* Result cards */
+    .result-card {
+      background: #ffffff;
+      border: 1px solid #e2e2e2;
+      border-radius: 4px;
+      padding: 12px;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+
+    .card-url {
+      font-size: 15px;
+      color: #0000cc;
+      text-decoration: underline;
+      font-weight: bold;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .card-full-url {
+      font-size: 12px;
+      color: #008000;
+      margin-bottom: 6px;
+    }
+
+    .card-text {
+      font-size: 13px;
+      color: #333333;
+      line-height: 1.4;
+      margin-bottom: 8px;
+    }
+
+    .highlight {
+      background-color: #ffeb3b;
+      font-weight: bold;
+      padding: 0 2px;
+    }
+
+    /* Scores and badges */
+    .badge-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      border-top: 1px dashed #eee;
+      padding-top: 6px;
+      margin-top: 6px;
+    }
+
+    .score-badge {
+      font-weight: bold;
+      padding: 3px 8px;
+      border-radius: 3px;
+    }
+    .badge-count {
+      background-color: #ffe0b2;
+      color: #b74700;
+    }
+    .badge-pagerank {
+      background-color: #c8e6c9;
+      color: #1b5e20;
+      font-size: 12px;
+    }
+
+    .links-info {
+      color: #777;
+    }
+
+    /* AI Lab insight note */
+    .insight-box {
+      background: #e8f0fe;
+      border: 1px solid #b3d1ff;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin-top: 20px;
+      text-align: left;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .insight-title {
+      font-weight: bold;
+      color: #1a73e8;
+      margin-bottom: 4px;
+    }
+
+    .empty-message {
+      color: #888;
+      font-style: italic;
+      text-align: center;
+      padding: 30px 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Google 1998 Style Logo -->
+    <div class="logo">
+      <span class="c-blue">M</span><span class="c-red">i</span><span class="c-yellow">n</span><span class="c-blue">i</span> 
+      <span class="c-blue">G</span><span class="c-red">o</span><span class="c-yellow">o</span><span class="c-blue">g</span><span class="c-green">l</span><span class="c-red">e</span>
+      <span class="logo-year">1998</span>
+    </div>
+    <div class="subtitle">First-Year AI Lab • Comparing Naive Keyword Count vs. Larry Page & Sergey Brin's PageRank</div>
+
+    <!-- Search Form -->
+    <div class="search-box-container">
+      <input type="text" id="queryInput" placeholder="Type a search word (e.g. pizza)" value="pizza" />
+      <button onclick="handleSearch()">Search</button>
+      <div class="sample-searches">
+        Quick tests: 
+        <span class="sample-chip" onclick="quickSearch('pizza')">pizza</span> |
+        <span class="sample-chip" onclick="quickSearch('food')">food</span> |
+        <span class="sample-chip" onclick="quickSearch('pune')">pune</span> |
+        <span class="sample-chip" onclick="quickSearch('chai')">chai</span>
+      </div>
+    </div>
+
+    <!-- Two-column results -->
+    <div class="comparison-grid">
+      <!-- Left Column: Old Way -->
+      <div class="column">
+        <div class="column-header">
+          <div class="col-title c-red">Left: “Old way” (Keyword Count)</div>
+          <p class="col-desc">Sorted by how many times the search word appears in the page text.</p>
+        </div>
+        <div id="oldWayResults"></div>
+      </div>
+
+      <!-- Right Column: PageRank Way -->
+      <div class="column">
+        <div class="column-header">
+          <div class="col-title c-green">Right: “PageRank way” (Random Surfer)</div>
+          <p class="col-desc">Sorted by PageRank (simulated with 100,000 random surfer moves).</p>
+        </div>
+        <div id="pageRankResults"></div>
+      </div>
+    </div>
+
+    <!-- AI Lab Educational Summary -->
+    <div class="insight-box" id="insightBox"></div>
+  </div>
+
+  <script>
+    // -------------------------------------------------------------
+    // 1. DATASET
+    // -------------------------------------------------------------
+    // Each page contains: id, URL, text content, and outgoing links (links_to)
+    const pages = [
+      { id: 1, url: "pune-food-guide.com", text: "Where to eat in Pune - vada pav and biryani and pizza", links_to: [2] },
+      { id: 2, url: "best-pizza-pune.com", text: "Fresh wood-fired pizza made daily - try our cheese pizza", links_to: [1, 3] },
+      { id: 3, url: "college-canteen-blog.com", text: "Student reviews of canteen food and chai and Friday pizza", links_to: [2, 4] },
+      { id: 4, url: "pizza-recipes-home.com", text: "Make pizza at home - pizza dough and pizza sauce", links_to: [2, 5] },
+      { id: 5, url: "cheap-eats-pune.com", text: "Good food under 100 rupees - misal and dosa and pizza slices", links_to: [2] },
+      { id: 6, url: "pizza-pizza-pizza.com", text: "pizza pizza pizza pizza pizza pizza pizza pizza pizza pizza", links_to: [1] },
+      { id: 7, url: "fake-1.com", text: "pizza", links_to: [6] },
+      { id: 8, url: "fake-2.com", text: "pizza", links_to: [6] },
+      { id: 9, url: "fake-3.com", text: "pizza", links_to: [6] }
+    ];
+
+    // Quick lookup map: page id -> page object
+    const pageMap = {};
+    pages.forEach(p => pageMap[p.id] = p);
+
+    // -------------------------------------------------------------
+    // 2. PAGERANK VIA RANDOM SURFER (100,000 MOVES)
+    // -------------------------------------------------------------
+    // - Start on a random page.
+    // - 15% chance: surfer gets bored and jumps to a random page.
+    // - 85% chance: surfer follows a random link on the current page.
+    // - PageRank = visits / total moves (shown as percentage).
+    function computePageRank() {
+      const TOTAL_MOVES = 100000;
+      const visits = {};
+      pages.forEach(p => visits[p.id] = 0);
+
+      // Pick a random starting page
+      let currentPage = pages[Math.floor(Math.random() * pages.length)];
+
+      for (let i = 0; i < TOTAL_MOVES; i++) {
+        const getsBored = Math.random() < 0.15; // 15% boredom probability
+
+        if (getsBored || !currentPage.links_to || currentPage.links_to.length === 0) {
+          // Jump to any random page
+          currentPage = pages[Math.floor(Math.random() * pages.length)];
+        } else {
+          // Follow one of the page's links picked at random
+          const targetId = currentPage.links_to[Math.floor(Math.random() * currentPage.links_to.length)];
+          currentPage = pageMap[targetId];
+        }
+
+        // Count visit
+        visits[currentPage.id]++;
+      }
+
+      // Attach PageRank score and raw visits to each page
+      pages.forEach(p => {
+        p.visits = visits[p.id];
+        // PageRank = visits / total moves, formatted as percentage
+        p.pageRankVal = (visits[p.id] / TOTAL_MOVES) * 100;
+        p.pageRankStr = p.pageRankVal.toFixed(2) + "%";
+      });
+    }
+
+    // -------------------------------------------------------------
+    // 3. COUNT KEYWORD OCCURRENCES (IGNORING CAPITAL LETTERS)
+    // -------------------------------------------------------------
+    function countOccurrences(text, word) {
+      if (!word) return 0;
+      // Match whole word ignoring case
+      const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const regex = new RegExp('\\b' + escaped + '\\b', 'gi');
+      const matches = text.match(regex);
+      return matches ? matches.length : 0;
+    }
+
+    // Highlight the matched word in the text snippet
+    function highlightWord(text, word) {
+      if (!word) return text;
+      const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const regex = new RegExp('(' + escaped + ')', 'gi');
+      return text.replace(regex, '<span class="highlight">$1</span>');
+    }
+
+    // -------------------------------------------------------------
+    // 4. SEARCH AND RENDER RESULTS
+    // -------------------------------------------------------------
+    function handleSearch() {
+      const input = document.getElementById("queryInput").value.trim().toLowerCase();
+      const oldWayContainer = document.getElementById("oldWayResults");
+      const pageRankContainer = document.getElementById("pageRankResults");
+      const insightBox = document.getElementById("insightBox");
+
+      if (!input) {
+        oldWayContainer.innerHTML = '<div class="empty-message">Please enter a word to search.</div>';
+        pageRankContainer.innerHTML = '<div class="empty-message">Please enter a word to search.</div>';
+        insightBox.innerHTML = '';
+        return;
+      }
+
+      // Filter pages whose text contains the searched word (case-insensitive)
+      const matchingPages = [];
+      pages.forEach(page => {
+        const count = countOccurrences(page.text, input);
+        if (count > 0) {
+          matchingPages.push({
+            ...page,
+            keywordCount: count
+          });
+        }
+      });
+
+      if (matchingPages.length === 0) {
+        const noResults = `<div class="empty-message">No pages found containing "${input}".</div>`;
+        oldWayContainer.innerHTML = noResults;
+        pageRankContainer.innerHTML = noResults;
+        insightBox.innerHTML = `<strong>Search result:</strong> No pages mentioned "<em>${input}</em>". Try searching for <strong>pizza</strong> or <strong>food</strong>.`;
+        return;
+      }
+
+      // Left Column: "Old way" -> sorted by keyword count descending
+      const oldWaySorted = [...matchingPages].sort((a, b) => b.keywordCount - a.keywordCount);
+
+      // Right Column: "PageRank way" -> sorted by PageRank descending
+      const pageRankSorted = [...matchingPages].sort((a, b) => b.pageRankVal - a.pageRankVal);
+
+      // Render cards for Old Way
+      oldWayContainer.innerHTML = oldWaySorted.map((p, index) => `
+        <div class="result-card">
+          <span class="card-url">#${index + 1}. ${p.url}</span>
+          <div class="card-full-url">http://${p.url}</div>
+          <div class="card-text">${highlightWord(p.text, input)}</div>
+          <div class="badge-container">
+            <span class="score-badge badge-count">Score: ${p.keywordCount} match${p.keywordCount > 1 ? 'es' : ''}</span>
+            <span class="links-info">Links to: [${p.links_to.join(", ")}]</span>
+          </div>
+        </div>
+      `).join("");
+
+      // Render cards for PageRank Way
+      pageRankContainer.innerHTML = pageRankSorted.map((p, index) => `
+        <div class="result-card">
+          <span class="card-url">#${index + 1}. ${p.url}</span>
+          <div class="card-full-url">http://${p.url}</div>
+          <div class="card-text">${highlightWord(p.text, input)}</div>
+          <div class="badge-container">
+            <span class="score-badge badge-pagerank">PageRank: ${p.pageRankStr}</span>
+            <span class="links-info">${p.visits.toLocaleString()} / 100,000 visits</span>
+          </div>
+        </div>
+      `).join("");
+
+      // AI Lab educational comparison note
+      let explanation = `<div class="insight-title">💡 AI Lab Takeaway for "${input}":</div>`;
+      if (input === "pizza") {
+        explanation += `
+          <div>
+            • <strong>Old Way:</strong> <code>pizza-pizza-pizza.com</code> ranks #1 purely due to keyword stuffing (10 matches). <code>fake-1.com</code>, <code>fake-2.com</code>, and <code>fake-3.com</code> also appear with 1 match each.
+          </div>
+          <div style="margin-top:4px;">
+            • <strong>PageRank Way (Link Farm / Sybil Attack Resistance):</strong> The 3 fake pages attempt an SEO "link farm" pointing exclusively to page 6 (<code>pizza-pizza-pizza.com</code>). While page 6 gains a slight boost, <code>best-pizza-pune.com</code> still dominates at #1 because genuine authority flows from reputable incoming links (pages 1, 3, 4, and 5)!
+          </div>
+        `;
+      } else {
+        explanation += `
+          <div>The <strong>Old Way</strong> ranks pages purely by keyword repetition. The <strong>PageRank Way</strong> uses incoming links from other pages as "votes of trust", so spammy pages cannot game the results!</div>
+        `;
+      }
+      insightBox.innerHTML = explanation;
+    }
+
+    // Convenience function for sample chips
+    function quickSearch(word) {
+      document.getElementById("queryInput").value = word;
+      handleSearch();
+    }
+
+    // Allow pressing "Enter" in the search box
+    document.getElementById("queryInput").addEventListener("keyup", function(event) {
+      if (event.key === "Enter") {
+        handleSearch();
+      }
+    });
+
+    // -------------------------------------------------------------
+    // INITIALIZATION
+    // -------------------------------------------------------------
+    // 1. Calculate PageRank using 100,000 random surfer moves
+    computePageRank();
+    // 2. Run initial search for "pizza" so comparison shows immediately
+    handleSearch();
+  </script>
+</body>
+</html>
